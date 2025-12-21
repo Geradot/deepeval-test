@@ -28,6 +28,9 @@ jobs:
             exit 1
           fi
 
+      - name: Add project root to PYTHONPATH
+        run: echo "PYTHONPATH=$PWD" >> $GITHUB_ENV
+        
       - name: Run tests
         run: deepeval test run tests/test_*
         env:
