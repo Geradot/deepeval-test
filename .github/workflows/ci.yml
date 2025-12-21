@@ -1,10 +1,9 @@
-name: CI — Run deepeval tests
+name: CI—Run deepeval tests
 
 on:
   push:
-    branches: [ "**" ]
+    branches: [ "main" ]
   pull_request:
-    branches: [ "**" ]
 
 jobs:
   test:
@@ -12,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: "3.13"
 
@@ -29,6 +28,7 @@ jobs:
             exit 1
           fi
 
-      - name: Run tests via deepeval
-        run: 
-          deepeval test run tests/test_*
+      - name: Run tests
+        run: deepeval test run tests/test_*
+        env:
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
