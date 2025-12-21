@@ -16,14 +16,13 @@ All evaluations are implemented as automated tests and are suitable for CI pipel
 
 ## Requirements
 
-- **Python 3.13**
+- **Python 3.12**
 - Internet access (required for LLM API calls)
 - A valid **Perplexity API key**
 
 Python dependencies (installed via `requirements.txt`) include:
 - `deepeval`
 - `pytest`
-- `python-dotenv`
 - other libraries required by DeepEval
 
 ---
